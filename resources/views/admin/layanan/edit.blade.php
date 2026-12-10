@@ -79,9 +79,22 @@
 
                 <div class="mb-3">
                     <label class="form-label fw-semibold">Gambar Saat Ini</label>
+                    @php
+                        $gambarUrl = null;
+
+                        if ($layanan->gambar) {
+                            $namaGambar = basename($layanan->gambar);
+
+                            if (\Illuminate\Support\Facades\Storage::disk('public')->exists($layanan->gambar)) {
+                                $gambarUrl = asset('storage/' . $layanan->gambar);
+                            } elseif (file_exists(public_path('layanan/' . $namaGambar))) {
+                                $gambarUrl = asset('layanan/' . $namaGambar);
+                            }
+                        }
+                    @endphp
                     <div class="mb-2">
-                        @if($layanan->gambar)
-                            <img src="{{ asset('storage/' . $layanan->gambar) }}"
+                        @if($gambarUrl)
+                            <img src="{{ $gambarUrl }}"
                                  alt="Gambar layanan"
                                  width="150"
                                  style="border-radius: 10px;">

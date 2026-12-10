@@ -33,11 +33,12 @@ class LayananHumanCapitalController extends Controller
     |--------------------------------------------------------------------------
     */
 
-    public function show($slug)
+    public function show(string $slug)
     {
         $layanan = LayananHumanCapital::where('slug', $slug)->firstOrFail();
+        $layananLain = LayananHumanCapital::where('id', '!=', $layanan->id)->get();
 
-        return view('detail', compact('layanan'));
+        return view('detail', compact('layanan', 'layananLain'));
     }
 
 

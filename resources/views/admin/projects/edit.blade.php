@@ -78,7 +78,7 @@
 
                 <div class="mb-4">
                     <label class="form-label fw-semibold">Status</label>
-                    <select name="status" class="form-select">
+                    <select name="status" class="form-select @error('status') is-invalid @enderror">
                         <option value="In Progress"
                             {{ old('status', $project->status) == 'In Progress' ? 'selected' : '' }}>
                             In Progress
@@ -89,6 +89,10 @@
                             Selesai
                         </option>
                     </select>
+
+                    @error('status')
+                        <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
                 </div>
 
                 <button type="submit" class="btn btn-primary">

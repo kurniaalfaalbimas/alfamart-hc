@@ -53,10 +53,10 @@ Route::middleware('admin.auth')
             ->name('logout');
 
         // CRUD Projects
-        Route::resource('projects', AdminProjectController::class);
+        Route::resource('projects', AdminProjectController::class)->except(['show']);
 
         // CRUD Users
-        Route::resource('users', AdminUserController::class);
+        Route::resource('users', AdminUserController::class)->except(['show']);
 
         // CRUD Layanan HC
         Route::get('/layanan', [LayananHumanCapitalController::class, 'adminIndex'])
