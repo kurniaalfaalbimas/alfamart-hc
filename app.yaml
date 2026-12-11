@@ -11,6 +11,6 @@ jobs:
         package: .
         command: php
         cli_args:
-           - artisan
-          - migrate
-          - --force
+          - "artisan"
+          - "migrate"
+          - "--force"
