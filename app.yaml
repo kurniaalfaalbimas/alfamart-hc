@@ -1,3 +1,14 @@
+kind: wasmer.io/App.v1
+
+name: alfamart-hc
+owner: kurniaalfaalbimas
+package: .
+
+env:
+  APP_ENV: "production"
+  DB_CONNECTION: "mysql"
+  LOG_CHANNEL: "stderr"
+
 jobs:
   - name: after-deploy-migration
     trigger: post-deployment
@@ -6,6 +17,6 @@ jobs:
         package: .
         command: php
         cli_args:
-          - artisan
+          - /app/artisan
           - migrate
           - --force
