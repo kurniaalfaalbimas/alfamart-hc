@@ -8,8 +8,9 @@ jobs:
     trigger: post-deployment
     action:
       execute:
+        package: .
         command: php
         cli_args:
-          - artisan
+          - /app/artisan
           - migrate
           - --force
