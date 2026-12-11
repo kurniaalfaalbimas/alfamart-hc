@@ -14,11 +14,8 @@ jobs:
     trigger: post-deployment
     action:
       execute:
-        package: .
         command: php
         cli_args:
-          - "-r"
-          - "echo 'CWD=', getcwd(), PHP_EOL; echo 'artisan=', file_exists('artisan') ? 'yes' : 'no', PHP_EOL; echo '/app/artisan=', file_exists('/app/artisan') ? 'yes' : 'no', PHP_EOL;"
           - artisan
           - migrate
           - --force
