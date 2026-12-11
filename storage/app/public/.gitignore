@@ -1,2 +1,6 @@
 *
 !.gitignore
+!layanan/
+!projects/
+!layanan/**
+!projects/**
