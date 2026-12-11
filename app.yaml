@@ -8,14 +8,3 @@ env:
   APP_ENV: "production"
   DB_CONNECTION: "mysql"
   LOG_CHANNEL: "stderr"
-
-jobs:
-  - name: after-deploy-migration
-    trigger: post-deployment
-    action:
-      execute:
-        command: php
-        cli_args:
-          - artisan
-          - migrate
-          - --force
