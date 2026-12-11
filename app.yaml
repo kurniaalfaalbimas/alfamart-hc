@@ -1,15 +1,16 @@
 kind: wasmer.io/App.v0
 name: alfamart-hc
 owner: kurniaalfaalbimas
-package: ./wasmer.toml
+package: .
 
 jobs:
   - name: after-deploy-migration
     trigger: post-deployment
     action:
       execute:
+        package: .
         command: php
         cli_args:
-          - "artisan"
-          - "migrate"
-          - "--force"
+          - artisan
+          - migrate
+          - --force
