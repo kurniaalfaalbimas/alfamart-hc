@@ -1,4 +1,4 @@
-kind: wasmer.io/App.v1
+kind: wasmer.io/App.v0
 
 name: alfamart-hc
 owner: kurniaalfaalbimas
@@ -17,6 +17,6 @@ jobs:
         package: .
         command: php
         cli_args:
-          - /app/artisan
+          - artisan
           - migrate
           - --force
